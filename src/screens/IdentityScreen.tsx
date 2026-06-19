@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Edit3, Share, Camera, MapPin, Link as LinkIcon, Plus, X, Zap, Eye, Calendar, Smile, Bookmark, Repeat, User as UserIcon, LogOut, Settings, Bell, Users, BarChart3, DollarSign, Shield, PlaySquare, Heart, MessageCircle, Check, Download } from 'lucide-react';
+import { Edit3, Share, Camera, MapPin, Link as LinkIcon, Plus, X, Zap, Eye, Calendar, Smile, Bookmark, Repeat, User as UserIcon, LogOut, Settings, Bell, Users, BarChart3, DollarSign, Shield, PlaySquare, Heart, MessageCircle, Check, Download, ChevronRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { mockPosts, mockUsers, mockReels, mockSparks } from '../lib/mock/mockData';
 import { useAuthStore } from '../store/authStore';
@@ -573,12 +573,46 @@ export default function IdentityScreen() {
       {/* SECTION 4.5 - Daily Missions */}
       <DailyMissionsCard />
 
+      {/* SECTION 4.7 - Creator Dashboard Entry */}
+      <div className="px-6 mb-8">
+        {(statsData.followers > 100) ? (
+          <div 
+            onClick={() => navigate('/creator')}
+            className="bg-[#1A1A24] border border-white/5 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:bg-white/5 transition-colors"
+          >
+            <div className="flex flex-col">
+              <div className="flex items-center gap-2 text-white font-bold text-[15px] mb-0.5">
+                <span>📊</span> Creator Dashboard
+              </div>
+              <span className="text-[#888899] text-[13px]">Track your growth</span>
+            </div>
+            <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-[#888899]">
+              <ChevronRight className="w-5 h-5" />
+            </div>
+          </div>
+        ) : (
+          <div 
+            onClick={() => navigate('/creator')}
+            className="bg-gradient-to-r from-[#B026FF]/10 to-[#00F0FF]/10 border border-[#B026FF]/20 rounded-2xl p-4 flex items-center justify-between cursor-pointer hover:from-[#B026FF]/20 hover:to-[#00F0FF]/20 transition-colors"
+          >
+            <div className="flex flex-col">
+              <div className="flex items-center gap-2 text-white font-bold text-[15px] mb-0.5">
+                <span>✨</span> Become a Creator
+              </div>
+              <span className="text-[#888899] text-[13px]">Unlock insights and monetization</span>
+            </div>
+            <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/50">
+              <ChevronRight className="w-5 h-5" />
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* SECTION 7 - Quick Access Icons */}
       <div className="flex overflow-x-auto no-scrollbar gap-3 px-6 mb-8">
         {[
           { icon: Bell, label: 'Signal', active: false, path: '/signal' },
           { icon: Users, label: 'Spaces', active: false, path: '/communities' },
-          { icon: BarChart3, label: 'Creator', active: false, path: '/creator' },
           { icon: DollarSign, label: 'Promote', active: false, path: '/promote' },
           { icon: Shield, label: 'Admin', active: false, path: '/admin' },
         ].map((item, i) => (
